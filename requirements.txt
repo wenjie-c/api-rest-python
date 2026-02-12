@@ -1,0 +1,5 @@
+fastapi
+pydantic
+sqlalchemy==2.0.43
+uvicorn
+mysqlclient
