@@ -43,3 +43,13 @@ def update_product(id: int, product: Product, db: session = Depends(get_db)):
    db.commit()
    return "Product updated successfully"
  return "No product found"
+
+@app.delete("/product/{id}")
+def delete_product(id : int, db: session = Depends(get_db)):
+ db_product = db.query(database_models.Product).filter(
+  database_models.Product.id == id).first() # buscamos si existee el producto
+ if(db_product):
+  db.delete(db_product)
+  db.commit()
+  return "Product Deleted"
+ return "Product not found"
